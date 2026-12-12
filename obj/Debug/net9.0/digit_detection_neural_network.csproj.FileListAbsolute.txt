@@ -12,3 +12,4 @@
 /Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.pdb
 /Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.genruntimeconfig.cache
 /Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/ref/digit_detection_neural_network.dll
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.sourcelink.json

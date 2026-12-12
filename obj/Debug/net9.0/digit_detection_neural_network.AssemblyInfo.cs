@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("digit_detection_neural_network")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+be84c6fdc36afe30ff481c0578ca954d39871dbf")]
 [assembly: System.Reflection.AssemblyProductAttribute("digit_detection_neural_network")]
 [assembly: System.Reflection.AssemblyTitleAttribute("digit_detection_neural_network")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
