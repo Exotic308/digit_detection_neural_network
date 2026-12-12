@@ -107,11 +107,26 @@ class Program
                     // Expected is 1 on correct digit, 0 on all others - maybe not best but eg. 8 and 9 share most segments...
                     float expected = i == digit ? 1f : 0f;
 
-                    node.TrainedWeightDiff = 0; // ??? not sure how to se this
+                    node.TrainedWeightDiff = (expected - node.Value) * 0.1f; // magic number, not sure how to set speed
                 }
             }
         }
+
+        Console.WriteLine("Training complete");
+
+        float[] testBitmap = db[3][100]; // digit 3, some random sample 100
+        Evaluate(testBitmap);
+
+        void PrintOutputNodes()
+        {
+            for (int i = 0; i < outputNodes.Length; i++)
+            {
+                var node = outputNodes[i];
+                Console.WriteLine($"Digit {i}: {node.Value}");
+            }
+        }
         
+        PrintOutputNodes();
     }
 
     static float[][][] ReadDigits()
