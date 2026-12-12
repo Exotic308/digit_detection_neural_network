@@ -168,7 +168,32 @@ class Program
                 Console.WriteLine($"Digit {i}: {node.Value}");
             }
         }
+        
+        Console.WriteLine("Nodes exported to:");
+        Console.WriteLine(Path.GetFullPath("x.pgm"));
+        for (int i = 0; i < segmentNodes.Length; i++)
+        {
+            SaveImage(segmentNodes[i].Weights, 8, 8, $"segment{i}.pgm");
+        }
+        
+        for (int i = 0; i < outputNodes.Length; i++)
+        {
+            var outputNode = outputNodes[i];
+            float[] values = new float[64];
 
+            for (int s = 0; s < segmentNodes.Length; s++)
+            {
+                var segmentNode = segmentNodes[s];
+
+                for (int p = 0; p < values.Length; p++)
+                {
+                    values[p] += segmentNode.Weights[p]
+                                 * outputNode.Weights[s];
+                }
+            }
+
+            SaveImage(values, 8, 8, $"output{i}.pgm");
+        }
 
         int correct = 0;
         int tests = 10000;
@@ -219,5 +244,19 @@ class Program
         for (int i = 0; i < 64; i++)
             pixels[i] = bytes[11 + i] / 255f;
         return pixels;
+    }
+    
+    static void SaveImage(float[] values, int width, int height, string path)
+    {
+        float min = values.Min();
+        float max = values.Max();
+        float range = max - min;
+
+        using var writer = new BinaryWriter(File.Create(path));
+
+        writer.Write(System.Text.Encoding.ASCII.GetBytes($"P5\n{width} {height}\n255\n"));
+
+        foreach (float value in values)
+            writer.Write((byte)Math.Round((value - min) / range * 255));
     }
 }
