@@ -137,15 +137,34 @@ class Program
             }
 
             foreach (var node in outputNodes)
-                node.ApplyTraining(0.1f);
+                node.ApplyTraining(0.3f);
 
             foreach (var node in segmentNodes)
-                node.ApplyTraining(0.1f);
+                node.ApplyTraining(0.3f);
         }
         
         // This can also be improved, we possibly use same data multiple times and some skip - shuffle would be more appropriate
-        for (int epoch = 0; epoch < 10; ++epoch)
+        for (int epoch = 0; epoch < 300; ++epoch)
         {
+            int[] sampleProgress = new int[10];
+            for (int i = 0; i <= 9; ++i)
+                sampleProgress[i] = 0;
+            
+            bool moreSamples = true;
+            while (moreSamples)
+            {
+                moreSamples = false;
+                for(int digit = 0; digit <= 9; ++digit)
+                {
+                    if(sampleProgress[digit] < db[digit].Length)
+                    {
+                        Train(digit, sampleProgress[digit]);
+                        sampleProgress[digit]++;
+                        moreSamples = true;
+                    }
+                }
+            }
+
             for(int trainRandom = 0; trainRandom < 10 * db[0].Length; ++trainRandom)
             {
                 int digit = new Random().Next(0, 10);
