@@ -1,0 +1,14 @@
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/bin/Debug/net9.0/digit_detection_neural_network
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/bin/Debug/net9.0/digit_detection_neural_network.deps.json
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/bin/Debug/net9.0/digit_detection_neural_network.runtimeconfig.json
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/bin/Debug/net9.0/digit_detection_neural_network.dll
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/bin/Debug/net9.0/digit_detection_neural_network.pdb
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.GeneratedMSBuildEditorConfig.editorconfig
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.AssemblyInfoInputs.cache
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.AssemblyInfo.cs
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.csproj.CoreCompileInputs.cache
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.dll
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/refint/digit_detection_neural_network.dll
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.pdb
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/digit_detection_neural_network.genruntimeconfig.cache
+/Users/neven.ignjic/Desktop/digit_detection_neural_network/digit_detection_neural_network/obj/Debug/net9.0/ref/digit_detection_neural_network.dll

@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v9.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v9.0": {
+      "digit_detection_neural_network/1.0.0": {
+        "runtime": {
+          "digit_detection_neural_network.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "digit_detection_neural_network/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
