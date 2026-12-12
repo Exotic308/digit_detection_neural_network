@@ -104,54 +104,56 @@ class Program
                 node.Value = node.CalculateValue();
         }
 
+
+        void Train(int digit, int sample)
+        {
+            float[] bitmap = db[digit][sample];
+            Evaluate(bitmap);
+
+            // We have now current output
+
+            for (int i = 0; i < outputNodes.Length; i++)
+            {
+                var node = outputNodes[i];
+
+                // Expected is 1 on correct digit, 0 on all others - maybe not best but eg. 8 and 9 share most segments...
+                float expected = i == digit ? 1f : 0f;
+
+                node.TrainedWeightDiff = (expected - node.Value) * node.Value * (1 - node.Value); // IZVOD
+            }
+
+
+            for (int i = 0; i < segmentNodes.Length; i++)
+            {
+                var node = segmentNodes[i];
+
+                float error = 0;
+
+                foreach (var outputNode in outputNodes)
+                    error += outputNode.TrainedWeightDiff * outputNode.Weights[i];
+
+                node.TrainedWeightDiff = error * node.Value * (1 - node.Value);
+            }
+
+            foreach (var node in outputNodes)
+                node.ApplyTraining(0.1f);
+
+            foreach (var node in segmentNodes)
+                node.ApplyTraining(0.1f);
+        }
         for (int epoch = 0; epoch < 10; ++epoch)
         {
-            // Training with each digit - prolly shoudn't train with digits sequentially but random but who cares now
-            for (int digit = 0; digit <= 9; digit++)
+            for(int trainRandom = 0; trainRandom < 10 * db[0].Length; ++trainRandom)
             {
-                // Each digit has multiple samples
-                for (int sample = 0; sample < db[digit].Length; ++sample)
-                {
-                    float[] bitmap = db[digit][sample];
-                    Evaluate(bitmap);
-
-                    // We have now current output
-
-                    for (int i = 0; i < outputNodes.Length; i++)
-                    {
-                        var node = outputNodes[i];
-
-                        // Expected is 1 on correct digit, 0 on all others - maybe not best but eg. 8 and 9 share most segments...
-                        float expected = i == digit ? 1f : 0f;
-
-                        node.TrainedWeightDiff = (expected - node.Value) * node.Value * (1 - node.Value); // IZVOD
-                    }
-
-
-                    for (int i = 0; i < segmentNodes.Length; i++)
-                    {
-                        var node = segmentNodes[i];
-
-                        float error = 0;
-
-                        foreach (var outputNode in outputNodes)
-                            error += outputNode.TrainedWeightDiff * outputNode.Weights[i];
-
-                        node.TrainedWeightDiff = error * node.Value * (1 - node.Value);
-                    }
-
-                    foreach (var node in outputNodes)
-                        node.ApplyTraining(0.1f);
-
-                    foreach (var node in segmentNodes)
-                        node.ApplyTraining(0.1f);
-                }
+                int digit = new Random().Next(0, 10);
+                int sample = new Random().Next(0, db[digit].Length);
+                Train(digit, sample);
             }
         }
 
         Console.WriteLine("Training complete");
 
-        float[] testBitmap = db[3][100]; // digit 3, some random sample 100
+        float[] testBitmap = db[2][100]; // digit 2, some random sample 100
         Evaluate(testBitmap);
 
         void PrintOutputNodes()
