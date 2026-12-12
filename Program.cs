@@ -34,6 +34,7 @@ class Program
         public void ApplyTraining(float learningRate)
         {
             // Correct each weight
+            // More "oppionated" weights are affected more
             for (int i = 0; i < Weights.Length; i++)
             {
                 Weights[i] += TrainedWeightDiff 
@@ -41,8 +42,8 @@ class Program
                               * learningRate;
             }
 
-            // Correct bias
-            Bias += TrainedWeightDiff * learningRate;
+            // Correct bias, my guess is this is not correct but works good enough
+            Bias += TrainedWeightDiff * learningRate; 
         }
     }
     
@@ -141,6 +142,8 @@ class Program
             foreach (var node in segmentNodes)
                 node.ApplyTraining(0.1f);
         }
+        
+        // This can also be improved, we possibly use same data multiple times and some skip - shuffle would be more appropriate
         for (int epoch = 0; epoch < 10; ++epoch)
         {
             for(int trainRandom = 0; trainRandom < 10 * db[0].Length; ++trainRandom)
@@ -153,9 +156,10 @@ class Program
 
         Console.WriteLine("Training complete");
 
-        float[] testBitmap = db[2][100]; // digit 2, some random sample 100
+        // One test to show all outputs
+        float[] testBitmap = db[9][100]; // digit 9, some random sample 100
         Evaluate(testBitmap);
-
+        PrintOutputNodes();
         void PrintOutputNodes()
         {
             for (int i = 0; i < outputNodes.Length; i++)
@@ -164,8 +168,32 @@ class Program
                 Console.WriteLine($"Digit {i}: {node.Value}");
             }
         }
-        
-        PrintOutputNodes();
+
+
+        int correct = 0;
+        int tests = 10000;
+        // Tester
+        for (int testIndex = 0; testIndex < tests; ++testIndex)
+        {
+            int testDigit = new Random().Next(0, 10);
+            int testSample = new Random().Next(0, db[testDigit].Length);
+            testBitmap = db[testDigit][testSample];
+            Evaluate(testBitmap);
+
+            float max = -1;
+            int maxIndex = -1;
+            for(int outputs = 0; outputs < outputNodes.Length; ++outputs)
+            {
+                if(outputNodes[outputs].Value > max)
+                {
+                    max = outputNodes[outputs].Value;
+                    maxIndex = outputs;
+                }
+            }
+            if(maxIndex == testDigit)
+                correct++;
+        }        
+        Console.WriteLine($"Ran {tests} tests. Correct: {correct}/{tests}");
     }
 
     static float[][][] ReadDigits()
