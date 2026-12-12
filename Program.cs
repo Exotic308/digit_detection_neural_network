@@ -14,6 +14,7 @@ class Program
         public float[] Weights;
         public float Bias;
         public Node[] PreviousNodes;
+        public float TrainedWeightDiff;
         
         public float CalculateValue()
         {
@@ -41,14 +42,13 @@ class Program
     
     static void Main(string[] args)
     {
-        float[][] digits = ReadDigits();
+        float[][][] db = ReadDigits();
         
         // Input layer
         Node[] inputNodes = new Node[64];
         for (int i = 0; i < 64; i++)
         {
             inputNodes[i] = new Node();
-            inputNodes[i].Value = digits[0][i];
         }
         
         // 7-segment
@@ -61,7 +61,6 @@ class Program
                 Bias = 0,
                 PreviousNodes = inputNodes
             };
-            segmentNodes[i].Value = segmentNodes[i].CalculateValue();
         }
 
         NotFirstNode[] outputNodes = new NotFirstNode[10];
@@ -76,23 +75,58 @@ class Program
         }
 
         // Network is set up
+
+        // Method for evaluating network with a given bitmap
+        void Evaluate(float[] bitmap)
+        {
+            for (int i = 0; i < inputNodes.Length; i++)
+                inputNodes[i].Value = bitmap[i];
+
+            foreach (var node in segmentNodes)
+                node.Value = node.CalculateValue();
+
+            foreach (var node in outputNodes)
+                node.Value = node.CalculateValue();
+        }
         
+        // Training with each digit - prolly shoudn't train with digits sequentially but random but who cares now
+        for(int digit = 0; digit <= 9; digit++)
+        {
+            // Each digit has multiple samples
+            for (int sample = 0; sample < db[digit].Length; ++sample)
+            {
+                float[] bitmap = db[digit][sample];
+                Evaluate(bitmap);
+                
+                // We have now current output
+                
+                for (int i = 0; i < outputNodes.Length; i++)
+                {
+                    var node = outputNodes[i];
+
+                    // Expected is 1 on correct digit, 0 on all others - maybe not best but eg. 8 and 9 share most segments...
+                    float expected = i == digit ? 1f : 0f;
+
+                    node.TrainedWeightDiff = 0; // ??? not sure how to se this
+                }
+            }
+        }
         
     }
 
-    static float[][] ReadDigits()
+    static float[][][] ReadDigits()
     {
-        var digits = new float[10][];
+        // 10 digits, x samples, 64 pixels - 64 can't be added
+        var digits = new float[10][][];
+
         for (int digit = 0; digit <= 9; digit++)
         {
             string[] files = Directory.GetFiles(Path.Combine(DigitsDir, digit.ToString()), "*.pgm");
-            digits[digit] = new float[files.Length * 64];
+            digits[digit] = new float[files.Length][];
             for (int i = 0; i < files.Length; i++)
-            {
-                float[] pixels = ReadImage(files[i]);
-                Array.Copy(pixels, 0, digits[digit], i * 64, 64);
-            }
+                digits[digit][i] = ReadImage(files[i]);
         }
+
         return digits;
     }
 
