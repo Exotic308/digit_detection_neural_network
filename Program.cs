@@ -158,25 +158,19 @@ class Program
                 {
                     if(sampleProgress[digit] < db[digit].Length)
                     {
-                        Train(digit, sampleProgress[digit]);
+                        if(sampleProgress[digit] > 100)
+                            Train(digit, sampleProgress[digit]);
                         sampleProgress[digit]++;
                         moreSamples = true;
                     }
                 }
-            }
-
-            for(int trainRandom = 0; trainRandom < 10 * db[0].Length; ++trainRandom)
-            {
-                int digit = new Random().Next(0, 10);
-                int sample = new Random().Next(0, db[digit].Length);
-                Train(digit, sample);
             }
         }
 
         Console.WriteLine("Training complete");
 
         // One test to show all outputs
-        float[] testBitmap = db[9][100]; // digit 9, some random sample 100
+        float[] testBitmap = db[9][0]; // digit 9, some random sample 0
         Evaluate(testBitmap);
         PrintOutputNodes();
         void PrintOutputNodes()
@@ -215,12 +209,12 @@ class Program
         }
 
         int correct = 0;
-        int tests = 10000;
+        int tests = 100;
         // Tester
         for (int testIndex = 0; testIndex < tests; ++testIndex)
         {
             int testDigit = new Random().Next(0, 10);
-            int testSample = new Random().Next(0, db[testDigit].Length);
+            int testSample = new Random().Next(0, 100);
             testBitmap = db[testDigit][testSample];
             Evaluate(testBitmap);
 
